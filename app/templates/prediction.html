@@ -1,10 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h1>{{name}}'s predicted end of year grade: {{grade3}}</h1>
+
+    <a href="{{ url_for('index') }}">Home</a>
+
+{% endblock %}

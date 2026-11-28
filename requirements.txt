@@ -1,0 +1,11 @@
+scikit-learn
+numpy
+pandas
+flask
+flask-sqlalchemy
+flask-wtf
+flask-login
+python-dotenv
+email-validator
+matplotlib
+seaborn

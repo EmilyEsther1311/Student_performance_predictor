@@ -1,10 +1,86 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h1>Input student data to generate prediction</h1>
+
+     <form action='' method="post" enctype="multipart/form-data" novalidate>
+         {{ form.hidden_tag() }}
+        <p>
+            {{ form.student_id.label }}<br>
+            {{ form.student_id }}<br>
+        </p>
+         <p>
+            {{ form.first_name.label }}<br>
+            {{ form.first_name }}<br>
+        </p>
+         <p>
+            {{ form.surname.label }}<br>
+            {{ form.surname }}<br>
+        </p>
+
+        <p>
+            {{ form.sex.label }}<br>
+            {{ form.sex }}<br>
+        </p>
+
+         <p>
+            {{ form.year_group.label }}<br>
+            {{ form.year_group }}<br>
+        </p>
+
+         <p>
+            {{ form.student_set.label }}<br>
+            {{ form.student_set }}<br>
+        </p>
+
+         <p>
+            {{ form.total_set.label }}<br>
+            {{ form.total_set }}<br>
+        </p>
+
+         <p>
+            {{ form.exam_type.label }}<br>
+            {{ form.exam_type }}<br>
+        </p>
+
+         <p>
+            {{ form.attendance.label }}<br>
+            {{ form.attendance }}<br>
+        </p>
+
+         <p>
+            {{ form.class_size.label }}<br>
+            {{ form.class_size }}<br>
+        </p>
+
+         <p>
+            {{ form.quiz_average.label }}<br>
+            {{ form.quiz_average }}<br>
+        </p>
+
+         <p>
+            {{ form.grade1.label }}<br>
+            {{ form.grade1 }}<br>
+        </p>
+
+         <p>
+            {{ form.grade2.label }}<br>
+            {{ form.grade2 }}<br>
+        </p>
+
+        <p>{{ form.submit() }}</p>
+    </form>
+
+    {% if form.errors %}
+      <ul>
+      {% for field, errors in form.errors.items() %}
+        {% for err in errors %}
+          <li>{{ err }}</li>
+        {% endfor %}
+      {% endfor %}
+      </ul>
+    {% endif %}
+
+
+{% endblock %}

@@ -23,8 +23,6 @@ The model is an ordinary least squares linear regression (`sklearn.linear_model.
 | `sex`                     | `M` / `F` (encoded 1 / 0)                                |
 | `year_group`              | 9, 10 or 11 (one-hot encoded, year 9 as baseline)        |
 | `class_set`, `total_sets` | Combined into `set_frac = class_set / total_sets`        |
-| `moved_up`                | `N` (No, 0) or `Y` (Yes, 1) based on previous year's set |
-| `moved_down`              | `N` (No, 0) or `Y` (Yes, 1) based on previous year's set |
 | `exam_type`               | `F` (Foundation, 0) or `H` (Higher, 1)                   |
 | `attendance`              | Current attendance (%)                                   |
 | `class_size`              | Number of students in the class                          |
@@ -99,4 +97,4 @@ If you are running for the first time, make sure the database tables have been c
 - Appending to `student_data.csv` from multiple simultaneous requests is not protected against race conditions.
 - Re-recording a true grade for the same student appends another row to the CSV, which can duplicate training data.
 - There is no model evaluation in the app. Adding a train/test split and reporting metrics such as MAE or R² would help assess accuracy.
-- Possible extensions: prediction history charts, CSV export, and trying other models (e.g. ridge regression or gradient boosting).
+- Possible extensions: prediction history charts, CSV export and trying other models (e.g. ridge regression or gradient boosting).

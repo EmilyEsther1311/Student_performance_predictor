@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>View Recorded Grades</h1>
+
+<form method="GET">
+    <select name="year" onchange="this.form.submit()">
+        <option value="" selected="selected">All years</option>
+        <option value="9" {% if year =="9"%}selected{%endif%}>Year 9</option>
+        <option value="10" {% if year =="10"%}selected{%endif%}>Year 10</option>
+        <option value="11" {% if year =="11"%}selected{%endif%}>Year 11</option>
+    </select>
+
+    <select name="set" onchange="this.form.submit()">
+        <option value="" selected="selected">All sets</option>
+        <option value="1" {% if set =="1"%}selected{%endif%}>Set 1</option>
+        <option value="2" {% if set =="2"%}selected{%endif%}>Set 2</option>
+        <option value="3" {% if set =="3"%}selected{%endif%}>Set 3</option>
+        <option value="4" {% if set =="4"%}selected{%endif%}>Set 4</option>
+        <option value="5" {% if set =="5"%}selected{%endif%}>Set 5</option>
+        <option value="6" {% if set =="6"%}selected{%endif%}>Set 6</option>
+        <option value="7" {% if set =="7"%}selected{%endif%}>Set 7</option>
+        <option value="8" {% if set =="8"%}selected{%endif%}>Set 8</option>
+    </select>
+</form>
+
+<br>
+<br>
+
+{%if students%}
+    <table border="1">
+        <tr>
+             <td>Student ID</td>
+             <td>First Name</td>
+             <td>Surname</td>
+             <td>Term 1 Grade</td>
+             <td>Term 2 Grade</td>
+             <td>Term 3 Grade (Predicted)</td>
+             <td>Term 3 Grade (True)</td>
+        </tr>
+          {% for student in students %}
+             <tr>
+                 <td>{{ student.id }}</td>
+                 <td>{{ student.first_name }}</td>
+                 <td>{{ student.surname }}</td>
+                 <td>{{ student.grade1 }}</td>
+                 <td>{{ student.grade2 }}</td>
+                 <td>{{ student.grade3_predicted }}</td>
+                 {% if student.grade3_true %}
+                    <td>{{ student.grade3_true }}</td>
+                 {% else %}
+                    <td><a href="{{ url_for('true_grade', student_id=student.id) }}">Record grade</a></td>
+                 {% endif %}
+             </tr>
+          {% endfor %}
+    </table>
+
+{% else %}
+  <p>No recorded grades</p>
+{% endif %}
+
+<br>
+<a href="{{ url_for('add_student') }}">Add Student</a>
+<br>
+<a href="{{ url_for('index') }}">Home</a>
+{% endblock %}
