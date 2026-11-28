@@ -2,7 +2,7 @@
 
 A Flask web application that helps teachers predict students' end-of-year (term 3) exam grades using a linear regression model built with scikit-learn. Teachers can enter a student's academic statistics, receive an instant prediction, record the true grade once it is known and review the history of students and predictions they have made.
 
-Every true grade that is recorded is appended to the training dataset, so the model is retrained on a growing amount of data over time.
+When a student's true grade is recorded, the row is appended to `student_data.csv` and the cached model is invalidated. The model is retrained on the next prediction request, then reused until another true grade is recorded.
 
 ## Features
 
@@ -93,8 +93,6 @@ If you are running for the first time, make sure the database tables have been c
 
 ## Known Limitations and Ideas for Improvement
 
-- The model is retrained on every prediction request. Training a model on a small CSV is fast, but caching or periodically retraining and saving the model (e.g. with `joblib`) would scale better.
-- Appending to `student_data.csv` from multiple simultaneous requests is not protected against race conditions.
 - Re-recording a true grade for the same student appends another row to the CSV, which can duplicate training data.
 - There is no model evaluation in the app. Adding a train/test split and reporting metrics such as MAE or R² would help assess accuracy.
 - Possible extensions: prediction history charts, CSV export and trying other models (e.g. ridge regression or gradient boosting).

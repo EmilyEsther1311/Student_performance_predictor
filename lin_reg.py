@@ -7,6 +7,7 @@ from sklearn.model_selection import train_test_split, KFold, cross_validate
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
 
+from functools import lru_cache
 
 def csv_to_df(path: str):
     #Read data from csv in to pandas dataframe
@@ -41,7 +42,9 @@ def fit_model(X, y):
     reg.fit(X, y)
     return reg
 
+@lru_cache(maxsize=1)
 def generate_reg_model(path):
+    print("Generating regression model...")
     data = csv_to_df(path)
     data = format_data(data)
     X, y = split_data_features_label(data, "grade3")

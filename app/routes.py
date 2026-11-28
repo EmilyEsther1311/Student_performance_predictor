@@ -88,6 +88,8 @@ def true_grade():
                     writer = csv.writer(f)
                     writer.writerow(new_data)
 
+                generate_reg_model.cache_clear()  # Clear the cache to ensure the model is retrained with the new data    
+
                 flash("Student's grade has successfully been recorded")
                 return redirect(url_for('index'))
             else:
