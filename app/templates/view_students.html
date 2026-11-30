@@ -38,6 +38,8 @@
              <td>Term 2 Grade</td>
              <td>Term 3 Grade (Predicted)</td>
              <td>Term 3 Grade (True)</td>
+             <td>Update Term 3 Grade (True)</td>
+             <td>Remove Student</td>
         </tr>
           {% for student in students %}
              <tr>
@@ -52,6 +54,12 @@
                  {% else %}
                     <td><a href="{{ url_for('true_grade', student_id=student.id) }}">Record grade</a></td>
                  {% endif %}
+                {% if student.grade3_true %}
+                    <td><a href="{{ url_for('true_grade', student_id=student.id) }}">Update grade</a></td>
+                 {% else %}
+                    <td><a href="{{ url_for('true_grade', student_id=student.id) }}">Record grade</a></td>
+                 {% endif %}
+                <td><a href="{{ url_for('remove_student', student_id=student.id) }}">Remove</a></td>             
              </tr>
           {% endfor %}
     </table>

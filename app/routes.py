@@ -33,6 +33,28 @@ def add_student():
 
     return render_template("prediction_form.html", form=form, title = "Prediction Form")
 
+@app.route("/remove_student/<int:student_id>", methods=["GET", "POST"])
+@login_required
+def remove_student(student_id):
+    student = Student.query.get_or_404(student_id)
+
+    if current_user.id == student.teacher_id:
+        with open("student_data.csv", "r") as f:
+            reader = csv.reader(f)
+            rows = [row for row in reader if row[0] != str(student.id)]         
+
+        with open("student_data.csv", "w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerows(rows)  
+
+        db.session.delete(student)
+        db.session.commit()
+        flash(f"Student {student.first_name} {student.surname} has been successfully deleted")
+    else:
+        flash(f"Only the teacher is allowed to delete the student")
+
+    return redirect(url_for('index'))       
+
 @app.route('/prediction/<int:student_id>', methods=['GET', 'POST'])
 @login_required
 def prediction(student_id):
@@ -42,13 +64,7 @@ def prediction(student_id):
         flash("You do not have permission to generate a prediction for this student")
         return redirect(url_for('index'))
 
-    X_student = pd.DataFrame({"sex":[student.sex], "year_group":[student.year_group], "class_set":[student.class_set], "total_sets":[student.total_sets], "exam_type":[student.exam_type], "attendance":[student.attendance], "class_size":[student.class_size], "quiz_average":[student.quiz_average], "grade1":[student.grade1], "grade2":[student.grade2]})
-    X_student.at[0, 'year_group_10'] = 0
-    X_student.at[0, 'year_group_11'] = 0
-    if student.year_group == 10:
-        X_student.at[0, 'year_group_10'] = 1
-    if student.year_group == 11:
-        X_student.at[0, 'year_group_11'] = 1
+    X_student = pd.DataFrame({"id":[student.id], "sex":[student.sex], "year_group":[student.year_group], "class_set":[student.class_set], "total_sets":[student.total_sets], "exam_type":[student.exam_type], "attendance":[student.attendance], "class_size":[student.class_size], "quiz_average":[student.quiz_average], "grade1":[student.grade1], "grade2":[student.grade2]})
     X_student = format_data(X_student)
     grade3_student = generate_reg_model("student_data.csv").predict(X_student)
     student.grade3_predicted = round(grade3_student[0], 1)
@@ -82,7 +98,16 @@ def true_grade():
                 student.grade3_true = form.grade3_true.data
                 db.session.commit()
 
-                new_data = [student.sex, str(student.year_group), str(student.class_set), str(student.total_sets), student.exam_type, str(student.attendance), str(student.class_size), str(student.quiz_average), str(student.grade1), str(student.grade2), str(student.grade3_true)]
+                new_data = [str(student.id), student.sex, str(student.year_group), str(student.class_set), str(student.total_sets), student.exam_type, str(student.attendance), str(student.class_size), str(student.quiz_average), str(student.grade1), str(student.grade2), str(student.grade3_true)]
+
+                #Remove any existing entry for the student in the CSV file before appending the new data
+                with open("student_data.csv", "r") as f:
+                    reader = csv.reader(f)
+                    rows = [row for row in reader if row[0] != str(student.id)]         
+
+                with open("student_data.csv", "w", newline="") as f:
+                    writer = csv.writer(f)
+                    writer.writerows(rows)  
 
                 with open("student_data.csv", "a", newline="") as f:
                     writer = csv.writer(f)

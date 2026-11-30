@@ -16,9 +16,10 @@ def csv_to_df(path: str):
 def format_data(data):
     #Mapping all data to integer values
     data["sex"] = data["sex"].map({"F": 0, "M": 1})
-    data = pd.get_dummies(data, columns=["year_group"], drop_first = True, dtype = int)
+    data["year_group_10"] = (data["year_group"] == 10).astype(int)
+    data["year_group_11"] = (data["year_group"] == 11).astype(int)
     data["set_frac"] = data["class_set"] / data["total_sets"]
-    data = data.drop(["class_set", "total_sets"], axis=1)
+    data = data.drop(["id", "year_group", "class_set", "total_sets"], axis=1)
     data["exam_type"] = data["exam_type"].map({"F": 0, "H": 1})
     return data
 
